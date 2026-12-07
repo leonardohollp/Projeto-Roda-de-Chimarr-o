@@ -1,0 +1,512 @@
+const telaInicial = document.getElementById("tela-inicial");
+const telaRoda = document.getElementById("tela-roda");
+const telaConsultar = document.getElementById("tela-consultar");
+const telaContador = document.getElementById("tela-contador");
+
+const botaoIniciar = document.getElementById("botao-iniciar");
+const botaoConsultar = document.getElementById("botao-consultar");
+const botaoContador = document.getElementById("botao-contador");
+
+const botaoVoltarRoda = document.getElementById("botao-voltar-roda");
+const botaoVoltarConsultar = document.getElementById("botao-voltar-consultar");
+const botaoVoltarContador = document.getElementById("botao-voltar-contador");
+
+const botaoPassarVez = document.getElementById("botao-passar-vez");
+
+const botaoAdicionarRoda = document.getElementById("botao-adicionar-roda");
+const janelaAdicionarRoda = document.getElementById("janela-adicionar-roda");
+const campoNomeRoda = document.getElementById("nome-participante-roda");
+const botaoConfirmarRoda = document.getElementById("botao-confirmar-roda");
+const botaoCancelarRoda = document.getElementById("botao-cancelar-roda");
+
+const janelaPrimeiroParticipante = document.getElementById("janela-primeiro-participante");
+const campoPrimeiroParticipante = document.getElementById("nome-primeiro-participante");
+const botaoIniciarRoda = document.getElementById("botao-iniciar-roda");
+
+const botaoEncerrarRoda = document.getElementById("botao-encerrar-roda");
+let participantes = [];
+
+let indiceAtual = 0;
+
+let indiceCevador = null;
+
+let indiceSelecionado = null;
+
+let historicoRodas = JSON.parse(localStorage.getItem("historicoRodas")) || [];
+
+const campoNome = document.getElementById("nome-participante");
+const botaoAdicionar = document.getElementById("botao-adicionar");
+const listaParticipantes = document.getElementById("lista-participantes");
+
+const areaRoda = document.getElementById("area-roda");
+const participantesRoda = document.getElementById("participantes-roda");
+
+const botaoCancelarTemporizador = document.getElementById("botao-cancelar-temporizador");
+
+const campoHoras = document.getElementById("horas");
+const campoMinutos = document.getElementById("minutos");
+const campoSegundos = document.getElementById("segundos");
+
+const botaoIniciarTemporizador = document.getElementById("botao-iniciar-temporizador");
+
+const janelaOpcoes = document.getElementById("janela-opcoes-participante");
+const tituloOpcoes = document.getElementById("titulo-opcoes-participante");
+const botaoPromoverCevador = document.getElementById("botao-promover-cevador");
+const botaoFecharOpcoes = document.getElementById("botao-fechar-opcoes");
+
+const botaoRenomear = document.getElementById("botao-renomear");
+const botaoRemover = document.getElementById("botao-remover");
+
+const listaHistorico = document.getElementById("lista-historico");
+
+let intervaloTemporizador = null;
+let segundosRestantes = 0;
+
+function atualizarRoda() {
+
+    participantesRoda.innerHTML = "";
+
+    const centroX = areaRoda.clientWidth / 2;
+    const centroY = areaRoda.clientHeight / 2;
+
+    const raio = areaRoda.clientWidth * 0.36;
+
+    participantes.forEach(function(nome, indice){
+       
+        const angulo = (2* Math.PI * indice / participantes.length) - Math.PI / 2;
+
+        const x = centroX + raio * Math.cos(angulo);
+        const y = centroY + raio * Math.sin(angulo);
+
+        const pessoa = document.createElement("div");
+
+        pessoa.className = "participante-roda";
+
+        if (indice === indiceCevador)
+        {
+          pessoa.classList.add("cevador");
+        }
+
+        if (indice === indiceAtual)
+        {
+            pessoa.classList.add("participante-atual");
+        }
+        
+ 
+        pessoa.textContent = nome;
+
+        pessoa.addEventListener("click", function(){
+             indiceSelecionado = indice;
+             
+             tituloOpcoes.textContent = nome;
+
+             janelaOpcoes.classList.remove("oculta");
+        });
+
+        pessoa.style.left = x + "px";
+        pessoa.style.top = y + "px";
+
+        participantesRoda.appendChild(pessoa);
+
+        
+
+    });
+}
+
+
+function mostrarTela(telaEscolhida)
+{
+    telaInicial.classList.add("oculta");
+    telaRoda.classList.add("oculta");
+    telaConsultar.classList.add("oculta");
+    telaContador.classList.add("oculta");
+
+    telaEscolhida.classList.remove("oculta");
+}
+
+
+function adicionarParticipante () {
+    
+    const nome = campoNome.value.trim();
+
+    if (nome === "")
+    {
+        alert("Digite o nome de um participante");
+        return;
+    }
+
+    participantes.push(nome);
+
+    atualizarListaParticipantes();
+
+    atualizarRoda();
+
+    campoNome.value = "";
+}
+
+function atualizarListaParticipantes() 
+{
+
+    listaParticipantes.innerHTML = "";
+
+    participantes.forEach(function(nome, indice){
+        const novoParticipante = document.createElement("li");
+
+        novoParticipante.textContent = nome;
+
+
+        listaParticipantes.appendChild(novoParticipante);
+    });
+}
+
+function formatarTempo(segundos)
+{
+  const horas = Math.floor(segundos/3600);
+
+  const minutos = Math.floor((segundos % 3600) / 60);
+
+  const segundosFinais = segundos % 60;
+
+  return String(horas).padStart (2, "0") + ":" + String(minutos).padStart (2, "0") +  ":" + String(segundosFinais).padStart (2, "0");
+}
+
+function atualizarCamposTempo(segundos){
+  const tempo = formatarTempo(segundos).split(":");
+
+  campoHoras.value =  Number(tempo[0]);
+  campoMinutos.value =  Number(tempo[1]);
+  campoSegundos.value =  Number(tempo[2]);
+}
+
+function iniciarTemporizador () 
+{
+
+  if(participantes.length === 0)
+  {
+    alert("Como tu vai cobrar, se não em ninguém na roda? Adicione um cupinxa!");
+    return;
+  }
+  const horas = Number(campoHoras.value);
+  const minutos = Number(campoMinutos.value);
+  const segundos = Number(campoSegundos.value);
+
+  segundosRestantes = horas * 3600 + minutos * 60 + segundos;
+
+  if (segundosRestantes <= 0)
+  {
+    alert("informe um tempo maior que zero!");
+    return;
+  }
+
+  clearInterval(intervaloTemporizador);
+
+  
+  atualizarCamposTempo(segundosRestantes);
+
+  intervaloTemporizador = setInterval(function (){
+     segundosRestantes--;
+
+     atualizarCamposTempo(segundosRestantes);
+
+     if (segundosRestantes <=0)
+      {
+        encerrarTemporizador();
+      }
+
+  }, 1000);
+}
+
+function encerrarTemporizador() 
+{
+   clearInterval(intervaloTemporizador);
+
+   intervaloTemporizador = null;
+
+   segundosRestantes = 0;
+
+   atualizarCamposTempo(0);
+
+   const nome = participantes[indiceAtual];
+
+   alert(nome + " tá rateando!");
+}
+
+function cancelarTemporizador() 
+{
+   clearInterval(intervaloTemporizador);
+
+   intervaloTemporizador = null;
+
+   segundosRestantes = 0;
+
+   atualizarCamposTempo(0);
+
+}
+
+
+botaoIniciar.addEventListener("click", function(){
+  mostrarTela(telaRoda);
+
+  janelaPrimeiroParticipante.classList.remove("oculta");
+
+  campoPrimeiroParticipante.focus();
+
+});
+
+botaoConsultar.addEventListener("click", function(){
+  atualizarHistorico();
+  
+  mostrarTela(telaConsultar);
+});
+
+botaoContador.addEventListener("click", function(){
+  mostrarTela(telaContador);
+});
+
+botaoVoltarRoda.addEventListener("click", function(){
+  mostrarTela(telaInicial);
+});
+
+botaoVoltarConsultar.addEventListener("click", function(){
+  mostrarTela(telaInicial);
+});
+
+botaoVoltarContador.addEventListener("click", function(){
+  mostrarTela(telaInicial);
+});
+
+botaoAdicionar.addEventListener("click", adicionarParticipante);
+
+botaoPassarVez.addEventListener("click", function(){
+  
+    
+  if(participantes.length === 0)
+  {
+    return;
+  }
+
+  indiceAtual = (indiceAtual + 1) % participantes.length;
+
+  const nomeProximo = participantes[indiceAtual];
+  const vezAtual = alert("Passada a vez para " + nomeProximo);
+
+  atualizarRoda();
+});
+
+
+
+botaoIniciarTemporizador.addEventListener("click", iniciarTemporizador);
+
+botaoCancelarTemporizador.addEventListener("click", cancelarTemporizador);
+
+botaoAdicionarRoda.addEventListener("click", function(){
+ janelaAdicionarRoda.classList.remove("oculta");
+ campoNomeRoda.focus();
+});
+
+botaoConfirmarRoda.addEventListener("click", function(){
+  const nome = campoNomeRoda.value.trim();
+
+  if(nome === "")
+  {
+    alert("Digite o nome de um participante");
+    return;
+  }
+
+  participantes.push(nome);
+
+  atualizarListaParticipantes();
+  atualizarRoda();
+
+  campoNomeRoda.value = "";
+
+  janelaAdicionarRoda.classList.add("oculta");
+});
+
+botaoCancelarRoda.addEventListener("click", function(){
+   campoNomeRoda.value = "";
+   janelaAdicionarRoda.classList.add("oculta");
+
+});
+
+botaoFecharOpcoes.addEventListener("click", function(){
+        janelaOpcoes.classList.add("oculta");
+        indiceSelecionado = null;
+});
+
+botaoRenomear.addEventListener("click", function(){
+
+   const nomeAtual = participantes[indiceSelecionado];
+
+   const novoNome = prompt("Digite o novo nome:", nomeAtual);
+
+   if (novoNome === null)
+   {
+    return;
+   }
+
+   if (novoNome.trim() === "")
+   {
+    alert("O nome não pode ficar vazio!");
+    return;
+   }
+
+   participantes[indiceSelecionado] = novoNome.trim();
+
+   atualizarListaParticipantes();
+   atualizarRoda();
+
+   janelaOpcoes.classList.add("oculta");
+
+   indiceSelecionado = null;
+
+});
+
+botaoPromoverCevador.addEventListener("click", function(){
+     indiceCevador = indiceSelecionado;
+
+     atualizarRoda();
+
+     janelaOpcoes.classList.add("oculta");
+
+     indiceSelecionado = null;
+});
+
+botaoRemover.addEventListener("click",function(){
+      const nome = participantes[indiceSelecionado];
+
+      const desejaRemover = confirm(nome + "vai largar?");
+
+      if (desejaRemover === false)
+      {
+        return;
+      }
+
+      const indiceRemovido = indiceSelecionado;
+
+      participantes.splice(indiceRemovido, 1);
+
+      if (participantes.length === 0)
+      {
+        indiceAtual = 0;
+        indiceCevador = null;
+      }
+      else
+      {
+        if (indiceRemovido < indiceAtual)
+        {
+          indiceAtual--;
+
+        }
+        else if (indiceRemovido === indiceAtual)
+        {
+          indiceAtual = indiceAtual % participantes.length;
+        }
+
+        if (indiceRemovido == indiceCevador)
+        {
+          indiceCevador = null;
+        }
+        else if (indiceRemovido < indiceCevador)
+        {
+          indiceCevador--;
+        }
+      }
+
+      indiceSelecionado = null;
+
+      atualizarListaParticipantes();
+      atualizarRoda();
+
+      janelaOpcoes.classList.add("oculta");
+
+});
+
+window.addEventListener("rezise", function(){
+     atualizarRoda();
+});
+
+botaoIniciarRoda.addEventListener("click",function(){
+  const nome = campoPrimeiroParticipante.value.trim();
+
+  if (nome === "")
+  {
+    alert("Digite o nome do primeiro participante");
+    return;
+  }
+
+  participantes = [nome];
+
+  indiceAtual = 0;
+  indiceCevador = null;
+
+  atualizarListaParticipantes();
+  atualizarRoda();
+
+  campoPrimeiroParticipante.value = "";
+
+  janelaPrimeiroParticipante.classList.add("oculta");
+});
+
+botaoEncerrarRoda.addEventListener("click", function(){
+
+   const desejaEncerrar = confirm("Deseja realmente encerrar esta roda?");
+
+   if(desejaEncerrar === false)
+   {
+    return;
+   }
+
+   salvarRoda();
+
+   participantes = [];
+
+   indiceAtual = 0;
+   indiceCevador = null;
+   indiceSelecionado = null;
+
+   atualizarListaParticipantes();
+   atualizarRoda();
+
+   mostrarTela(telaInicial);
+});
+
+function salvarRoda() {
+   const novaRoda = {
+     data: new Date().toLocaleString("pt-BR"),
+     participantes: [...participantes]
+   };
+
+   historicoRodas.push(novaRoda);
+
+   localStorage.setItem("historicoRodas", JSON.stringify(historicoRodas));
+}
+
+function atualizarHistorico() {
+  listaHistorico.innerHTML = "";
+
+  if(historicoRodas.length === 0)
+  {
+    listaHistorico.textContent = "Nenhuma roda foi registrada ainda";
+    return;
+  }
+
+  historicoRodas.forEach(function(roda, indice){
+     const registro = document.createElement("div");
+
+     const titulo = document.createElement("h3");
+     titulo.textContent = "Roda" + (indice + 1);
+
+     const data = document.createElement("p");
+     data.textContent = "Data: " + roda.data;
+
+     const nomes = document.createElement("p");
+     nomes.textContent = "Participantes: " + roda.participantes.join(", ");
+
+     registro.appendChild(titulo);
+     registro.appendChild(data);
+     registro.appendChild(nomes);
+
+     listaHistorico.appendChild(registro);
+  });
+}

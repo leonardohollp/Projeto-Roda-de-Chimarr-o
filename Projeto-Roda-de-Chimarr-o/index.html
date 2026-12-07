@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roda de Chimarrão</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+ <main>
+
+    <section id="tela-inicial">
+
+          <h1>Roda de Chimarrão</h1>
+
+          <p>Organize a roda e não deixe o mate esfriar!</p>
+    <nav> 
+        <button id="botao-iniciar" type="button">
+            Iniciar uma Roda
+        </button>
+
+        <button id="botao-consultar" type="button">
+            Consultar Rodas
+        </button>
+
+        <button id="botao-contador" type="button">
+            Contador
+        </button>
+
+    </nav>
+    </section>
+    
+           
+
+
+        <section id="tela-roda" class="oculta">
+          <div id="area-temporizador">
+            <div id="configuracao-temporizador">
+               <input type="number" id="horas" min="0" value="0">
+               <span>:</span>
+               <input type="number" id="minutos" min="0" max="59" value="0">
+               <span>:</span>
+               <input type="number" id="segundos" min="0" max="59" value="0">
+            </div>
+
+            <div id="area-botoes-temporizador">
+                <button id="botao-iniciar-temporizador" type="button">
+                    ▶️
+                </button>
+
+                <button id="botao-cancelar-temporizador" type="button">
+                    ✖️
+                </button>
+
+            </div>
+
+          </div>
+            <h1>Nova roda</h1>
+
+            <p>Em breve você poderá adicionar os participantes</p>
+              <div id="janela-primeiro-participante" class="oculta">
+                 
+                <h2>Iniciar nova roda</h2>
+                  <p>Quem vai começar a roda?</p>
+
+                    <input type="text" id="nome-primeiro-participante" placeholder="Digite o nome">
+
+                    <button id="botao-iniciar-roda" type="button">Começar</button>
+              </div>
+            <div id="area-roda">
+                <svg id="seta-direcao" viewBox="0 0 350 350">
+                    <defs>
+                        <marker id="ponta-seta" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+                           <path d="M 0 0 L 10 5 L 0 10 Z" />
+                        </marker>
+                    </defs>
+
+                  <path d="M 175 20 A 155 155 0 1 1 20 175" marker-end="url(#ponta-seta)"/>
+                </svg>
+
+                <div id="botao-adicionar-roda" type="button">+</div>
+
+                <div id="participantes-roda"></div>
+            </div>
+
+            
+
+            <div id="janela-adicionar-roda" class="oculta">
+
+              <h2>Novo participante</h2>
+
+                  <input type="text" id="nome-participante-roda" placeholder="Digite o nome">
+
+                <button id="botao-confirmar-roda" type="button">
+                    Adicionar
+                </button>
+
+                <button id="botao-cancelar-roda" type="button">
+                  Cancelar
+                </button>
+
+            </div>
+
+
+            <div id="janela-opcoes-participante" class="oculta">
+
+                <h2 id="titulo-opcoes-participante">Participante</h2>
+
+                <button id="botao-renomear" type="button">
+                    ✏️ Renomear
+                </button>
+
+                <button id="botao-promover-cevador" type="button">
+                    🐴 Promover a cevador
+                </button>
+
+                <button id="botao-remover" type="button">
+                    🗑️ Remover participante
+                </button>
+
+                <button id="botao-fechar-opcoes" type="button">
+                    Fechar
+                </button>
+
+            </div>
+             
+             
+           
+            <button id="botao-passar-vez" type="button">
+                Passar a vez
+            </button>
+
+             <button id="botao-encerrar-roda" type="button">
+                Cabou-se
+             </button>
+
+             <div>
+                 <div id="botao-adicionar"> 
+                    <div id="nome-participante"></div>
+                 </div>
+
+                <h2>Participantes</h2> 
+    
+                <ul id="lista-participantes"></ul>
+             </div>
+
+            <button id="botao-voltar-roda" type="button">
+                Voltar
+            </button>
+            
+        </section>
+    
+    <section id="tela-consultar" class="oculta">
+
+         <h1>Rodas anteriores</h1>
+
+         <p>Aqui ficarão salvas suas rodas anteriores</p>
+
+         <div id="lista-historico"></div>
+
+         <button id="botao-voltar-consultar" type="button"> 
+             Voltar
+         </button>
+
+    </section>
+
+    <section id="tela-contador" class="oculta">
+
+        <h1>Contador</h1>
+
+        <p>Escolha o tipo de truco</p>
+
+        <button id="botao-truco-par" type="button"> 
+            Truco Par
+        </button>
+
+        <button id="botao-truco-ímpar" type="button">
+            Truco Ímpar
+        </button>
+
+        <button id="botao-voltar-contador" type="button">
+            Voltar
+        </button>
+
+    </section>
+    
+  </main>
+  
+</body>
+<script src="script.js" defer></script>
+</html>
