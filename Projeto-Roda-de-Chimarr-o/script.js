@@ -81,10 +81,20 @@ function atualizarRoda() {
         const pessoa = document.createElement("div");
 
         pessoa.className = "participante-roda";
+        pessoa.textContent = nome;
 
         if (indice === indiceCevador)
         {
           pessoa.classList.add("cevador");
+        }
+
+        if (indice === indiceCevador)
+        {
+            const identificaoCevador = document.createElement("img");
+            identificaoCevador.src = "cavalo_icone.png";
+            identificaoCevador.alt = "Cevador";
+            identificaoCevador.className = "icone-cevador";
+            pessoa.appendChild(identificaoCevador);
         }
 
         if (indice === indiceAtual)
@@ -93,7 +103,7 @@ function atualizarRoda() {
         }
         
  
-        pessoa.textContent = nome;
+        
 
         pessoa.addEventListener("click", function(){
              indiceSelecionado = indice;
@@ -474,7 +484,9 @@ botaoEncerrarRoda.addEventListener("click", function(){
 function salvarRoda() {
    const novaRoda = {
      data: new Date().toLocaleString("pt-BR"),
-     participantes: [...participantes]
+     participantes: [...participantes],
+     indiceAtual: indiceAtual,
+     indiceCevador: indiceCevador
    };
 
    historicoRodas.push(novaRoda);
@@ -493,20 +505,78 @@ function atualizarHistorico() {
 
   historicoRodas.forEach(function(roda, indice){
      const registro = document.createElement("div");
+     registro.id = "registro-rodas-anteriores";
 
      const titulo = document.createElement("h3");
      titulo.textContent = "Roda" + (indice + 1);
+     titulo.id = "titulo-rodas-anteriores";
 
      const data = document.createElement("p");
      data.textContent = "Data: " + roda.data;
+     data.id = "data-rodas-anteriores";
 
      const nomes = document.createElement("p");
      nomes.textContent = "Participantes: " + roda.participantes.join(", ");
+     nomes.id = "nomes-rodas-anteriores";
 
      registro.appendChild(titulo);
      registro.appendChild(data);
      registro.appendChild(nomes);
 
+     const botaoRecarregar = document.createElement("button");
+     botaoRecarregar.textContent = "Recarregar roda"
+     botaoRecarregar.id = "botao-recarregar-roda";
+     const botaoExcluir = document.createElement("button");
+     botaoExcluir.textContent = "Excluir roda";
+     botaoExcluir.id = "botao-excluir-roda";
+
+     botaoExcluir.addEventListener("click", function(){
+         const desejaExcluir = confirm("Bah tchê, não vai mais matear com os cupinxa?");
+
+         if (desejaExcluir === false)
+         {
+            return;
+         }
+
+         historicoRodas.splice (indice,1);
+
+         localStorage.setItem("historicoRodas", JSON.stringify(historicoRodas));
+
+         atualizarHistorico();
+     });
+
+     botaoRecarregar.addEventListener("click", function(){
+          recarregarRoda(indice);
+     });
+     
+     registro.appendChild(botaoRecarregar);
+     registro.appendChild(botaoExcluir);
+
      listaHistorico.appendChild(registro);
   });
+}
+
+function recarregarRoda(indice) {
+    const rodaEScolhida = historicoRodas[indice];
+
+    const desejaRecarregar = confirm("Mais uma rodada de chimas?");
+
+    if (desejaRecarregar === false)
+    {
+        return;
+    }
+
+    participantes = [...rodaEScolhida.participantes];
+
+    indiceAtual = rodaEScolhida.indiceAtual ?? 0;
+    indiceCevador = rodaEScolhida.indiceCevador ?? null;
+    indiceSelecionado = null;
+
+    atualizarListaParticipantes();
+
+    mostrarTela(telaRoda);
+
+    requestAnimationFrame(function(){
+          atualizarRoda();
+    });
 }
