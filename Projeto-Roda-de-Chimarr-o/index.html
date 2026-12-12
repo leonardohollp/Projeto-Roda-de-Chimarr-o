@@ -186,37 +186,43 @@
     </section> 
 
                   <section id="tela-truco-par" class="oculta">
-
-                      <h2>Truco Par</h2>
+                   <div id="cabecalho-truco-par">
+                      <h2 id="titulo-truco-par">Truco Par</h2>
 
                         <div>
-                            <label for="limite-pontos">Pontuação máxima:</label>
+                            <label for="limite-pontos" id="pontuacao-truco-par">Pontuação máxima:
                             <select id="limite-pontos">
                                 <option value="15">15 pontos</option>
                                 <option value="30">30 pontos</option>
                             </select>
+                            </label>
                         </div>
-
                         <p id="status-partida">Escolha se é 15 ou 30.</p>
-
+                    </div>
                         <div id="configuracao-partida">
                             <p id="resultado-truco-par"></p>
                             <button id="nova-partida-truco-par" type="button" class="oculta">Nova partida</button>
                         </div>
                           
-                      <div>
+                      <div id="placar-truco-par">
+                         <div class="equipe-truco" id="equipe-maragatos">
                           <h3>Maragatos</h3>
                           <p id="pontos-maragatos">0</p>
+                           <div class="botoes-pontuacao">
                           <button id="adicionar-maragatos" type="button">+1</button>
                           <button id="remover-maragatos" type="button">-1</button>
+                        </div>
                       </div>
 
-                      <div>
+                      <div class="equipe-truco" id="equipe-chimangos">
                           <h3>Chimangos</h3>
                           <p id="pontos-chimangos">0</p>
+                          <div class="botoes-pontuacao"></div>
                           <button id="adicionar-chimangos" type="button">+1</button>
                           <button id="remover-chimangos" type="button">-1</button>
                       </div>
+                    </div>
+                </div>
 
                           <button id="voltar-tipos-truco" type="button">Voltar</button>
 

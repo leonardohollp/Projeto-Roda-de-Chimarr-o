@@ -16,6 +16,7 @@ body {
     font-family: Arial, Helvetica, sans-serif;
 }
 
+
 :root { 
     --cor-fundo:#F5EBDD; ;
     --cor-madeira: #70452B;
@@ -423,4 +424,82 @@ button:active{
     margin-left: auto;
     margin-right: auto;
     margin-top: 25px;
+}
+
+
+#placar-truco-par
+{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    max-width: 600px;
+    margin: 30px auto;
+}
+
+.equipe-truco
+{
+    flex: 1;
+    background-color: var(--cor-branco);
+    border: 3px solid var(--cor-madeira);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    color: var(--cor-madeira-escura);
+}
+
+.equipe-truco h3 
+{
+    font-size: 1.4rem;
+}
+
+.equipe-truco p
+{
+    font-size: 3.5rem;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+#cabecalho-truco-par
+{
+    padding: 20px;
+    background-color: var(--cor-fundo);
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 10px;
+}
+
+#titulo-truco-par
+{
+    color: black;
+}
+
+#pontuacao-truco-par
+{
+    color: black;
+}
+
+#limite-pontos
+{
+   color: black;
+ 
+}
+
+#equipe-maragatos
+{
+    padding: 20px;
+    background-color: var(--cor-fundo);
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 1px;
+}
+
+#equipe-chimangos
+{
+    padding: 20px;
+    background-color: var(--cor-fundo);
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 1px;
 }

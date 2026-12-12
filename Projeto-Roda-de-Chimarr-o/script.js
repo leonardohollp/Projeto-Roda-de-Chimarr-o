@@ -307,6 +307,9 @@ function verificarFimPartida() {
     resultadoTrucoPar.textContent = "🏆 " + vencedor + " venceram!";
     botaoNovaPartidaTrucoPar.classList.remove("oculta");
 
+    document.getElementById("equipe-maragatos").classList.toggle("equipe-vencedora", vencedor === "Maragatos");
+    document.getElementById("equipe-chimangos").classList.toggle("equipe-vencedora", vencedor === "Chimangos");
+
     adicionarMaragatos.disabled = true;
     removerMaragatos.disabled = true;
     adicionarChimangos.disabled = true;
@@ -615,6 +618,9 @@ botaoNovaPartidaTrucoPar.addEventListener("click", function() {
     removerChimangos.disabled = false;
 
     botaoNovaPartidaTrucoPar.classList.add("oculta");
+
+    document.getElementById("equipe-maragatos").classList.remove("equipe-vencedora");
+    document.getElementById("equipe-chimangos").classList.remove("equipe-vencedora");
 
     atualizarPlacarTrucoPar();
 });
