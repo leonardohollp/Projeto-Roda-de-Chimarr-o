@@ -24,6 +24,7 @@ const campoPrimeiroParticipante = document.getElementById("nome-primeiro-partici
 const botaoIniciarRoda = document.getElementById("botao-iniciar-roda");
 
 const botaoEncerrarRoda = document.getElementById("botao-encerrar-roda");
+
 let participantes = [];
 
 let indiceAtual = 0;
@@ -76,6 +77,10 @@ const removerChimangos = document.getElementById("remover-chimangos");
 
 const limitePontos = document.getElementById("limite-pontos");
 const statusPartida = document.getElementById("status-partida");
+
+const configuracaoPartida = document.getElementById("configuracao-partida");
+const resultadoTrucoPar = document.getElementById("resultado-truco-par");
+const botaoNovaPartidaTrucoPar = document.getElementById("nova-partida-truco-par");
 
 let partidaEncerrada = false;
 let pontosMaragatos = 0;
@@ -152,6 +157,7 @@ function mostrarTela(telaEscolhida)
     telaRoda.classList.add("oculta");
     telaConsultar.classList.add("oculta");
     telaContador.classList.add("oculta");
+    telaTrucoPar.classList.add("oculta");
 
     telaEscolhida.classList.remove("oculta");
 }
@@ -275,95 +281,84 @@ function cancelarTemporizador()
 
 }
 
-function atualizarPlacarTrucoPar() 
-{
+function atualizarPlacarTrucoPar() {
     exibicaoPontosMaragatos.textContent = pontosMaragatos;
     exibicaoPontosChimangos.textContent = pontosChimangos;
 }
 
-function verificarFimPartida() 
-{
-  const limite = Number(limitePontos.value);
+function verificarFimPartida() {
+    const limite = Number(limitePontos.value);
 
-  if (pontosMaragatos >= limite)
-  {
+    let vencedor = null;
+
+    if (pontosMaragatos >= limite) {
+        vencedor = "Maragatos";
+    } else if (pontosChimangos >= limite) {
+        vencedor = "Chimangos";
+    }
+
+    if (vencedor === null) {
+        return;
+    }
+
     partidaEncerrada = true;
-    statusPartida.textContent= "É dos maragato!";
-    alert("Os maragatos levaram a melhor nessa!");
-  }
-  else if (pontosChimangos >= limite)
-  {
-    partidaEncerrada = true;
-    statusPartida.textContent= "É dos chimango";
-    alert("Os chimango levaram a melhor nessa!");
-  }
 
-  if (partidaEncerrada)
-  {
-     adicionarMaragatos.disabled = true;
-     removerMaragatos.disabled = true;
-     adicionarChimangos.disabled = true;
-     removerChimangos.disabled = true;
-     limitePontos.disabled = true;
-  }
+    statusPartida.textContent = vencedor + " venceram a partida!";
+    resultadoTrucoPar.textContent = "🏆 " + vencedor + " venceram!";
+    botaoNovaPartidaTrucoPar.classList.remove("oculta");
+
+    adicionarMaragatos.disabled = true;
+    removerMaragatos.disabled = true;
+    adicionarChimangos.disabled = true;
+    removerChimangos.disabled = true;
+    limitePontos.disabled = true;
 }
 
-function adicionarPonto (equipe)
-{
-  if (partidaEncerrada)
-  {
-    return;
-  }
+function adicionarPonto(equipe) {
+    if (partidaEncerrada) {
+        return;
+    }
 
-  if (equipe === "maragatos")
-  {
-    pontosMaragatos++;
-  }
-  else
-  {
-    pontosChimangos++;
-  }
+    if (equipe === "maragatos") {
+        pontosMaragatos++;
+    } else {
+        pontosChimangos++;
+    }
 
-  limitePontos.disabled = true;
+    limitePontos.disabled = true;
 
-  atualizarPlacarTrucoPar();
-  verificarFimPartida();
+    atualizarPlacarTrucoPar();
+    verificarFimPartida();
 }
 
-function removerPonto (equipe)
-{
-  if (partidaEncerrada)
-  {
-    return;
-  }
+function removerPonto(equipe) {
+    if (partidaEncerrada) {
+        return;
+    }
 
-  if (equipe === "maragatos" && pontosMaragatos > 0)
-  {
-    pontosMaragatos--;
-  }
-  else if (equipe === "chimangos" && pontosChimangos > 0)
-  {
-    pontosChimangos--;
-  }
+    if (equipe === "maragatos" && pontosMaragatos > 0) {
+        pontosMaragatos--;
+    } else if (equipe === "chimangos" && pontosChimangos > 0) {
+        pontosChimangos--;
+    }
 
-  atualizarPlacarTrucoPar();
+    atualizarPlacarTrucoPar();
 }
 
-adicionarMaragatos.addEventListener("click", function(){
-     adicionarPonto("maragatos");
+adicionarMaragatos.addEventListener("click", function() {
+    adicionarPonto("maragatos");
 });
 
-
-removerMaragatos.addEventListener("click", function(){
-      removerponto("maragatos");
+removerMaragatos.addEventListener("click", function() {
+    removerPonto("maragatos");
 });
 
-adicionarChimangos.addEventListener("click", function(){
-     adicionarPonto("chimangos");
+adicionarChimangos.addEventListener("click", function() {
+    adicionarPonto("chimangos");
 });
 
-removerChimangos.addEventListener("click", function(){
-      removerponto("chimangos");
+removerChimangos.addEventListener("click", function() {
+    removerPonto("chimangos");
 });
 
 botaoIniciar.addEventListener("click", function(){
@@ -601,6 +596,27 @@ botaoEncerrarRoda.addEventListener("click", function(){
    atualizarRoda();
 
    mostrarTela(telaInicial);
+});
+
+botaoNovaPartidaTrucoPar.addEventListener("click", function() {
+    pontosMaragatos = 0;
+    pontosChimangos = 0;
+    partidaEncerrada = false;
+
+    statusPartida.textContent = "Escolha se é 15 ou 30.";
+    resultadoTrucoPar.textContent = "";
+
+    limitePontos.disabled = false;
+    limitePontos.value = "15";
+
+    adicionarMaragatos.disabled = false;
+    removerMaragatos.disabled = false;
+    adicionarChimangos.disabled = false;
+    removerChimangos.disabled = false;
+
+    botaoNovaPartidaTrucoPar.classList.add("oculta");
+
+    atualizarPlacarTrucoPar();
 });
 
 function salvarRoda() {
