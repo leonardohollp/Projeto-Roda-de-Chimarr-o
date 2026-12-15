@@ -36,7 +36,6 @@ git clone [https://github.com/leonardohollp/Projeto-Roda-de-Chimarr-o.git](https
 cd Projeto-Roda-de-Chimarr-o
 
 # 3. Abra o index.html no navegador (ou sirva a pasta localmente)
-python3 -m http.server 8000
-ou botão direito dentro do arquivo "index.html", opção "Open with Live Server".
+botão direito dentro do arquivo "index.html", opção "Open with Live Server".
 ```
 Ainda tem muita coisa para mudar e fazer, se der tudo certo, vai ser possível fazer o download e utilizar em celulares.
