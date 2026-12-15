@@ -15,6 +15,9 @@ const botaoPassarVez = document.getElementById("botao-passar-vez");
 
 const botaoAdicionarRoda = document.getElementById("botao-adicionar-roda");
 const janelaAdicionarRoda = document.getElementById("janela-adicionar-roda");
+
+const janelaOpcoesRoda = document.getElementById("janela-opcoes-participante-pop-up");
+
 const campoNomeRoda = document.getElementById("nome-participante-roda");
 const botaoConfirmarRoda = document.getElementById("botao-confirmar-roda");
 const botaoCancelarRoda = document.getElementById("botao-cancelar-roda");
@@ -137,7 +140,7 @@ function atualizarRoda() {
              
              tituloOpcoes.textContent = nome;
 
-             janelaOpcoes.classList.remove("oculta");
+             janelaOpcoesRoda.classList.remove("oculta");
         });
 
         pessoa.style.left = x + "px";
@@ -366,9 +369,15 @@ removerChimangos.addEventListener("click", function() {
 
 botaoIniciar.addEventListener("click", function(){
   mostrarTela(telaRoda);
-
+   
+  if (participantes.length >= 1)
+  {
+    janelaPrimeiroParticipante.classList.add("oculta");
+    campoPrimeiroParticipante.focus();
+    return;
+  }
+  
   janelaPrimeiroParticipante.classList.remove("oculta");
-
   campoPrimeiroParticipante.focus();
 
 });
@@ -460,7 +469,7 @@ botaoCancelarRoda.addEventListener("click", function(){
 });
 
 botaoFecharOpcoes.addEventListener("click", function(){
-        janelaOpcoes.classList.add("oculta");
+        janelaOpcoesRoda.classList.add("oculta");
         indiceSelecionado = null;
 });
 
@@ -486,9 +495,11 @@ botaoRenomear.addEventListener("click", function(){
    atualizarListaParticipantes();
    atualizarRoda();
 
-   janelaOpcoes.classList.add("oculta");
+   janelaOpcoesRoda.classList.add("oculta");
 
    indiceSelecionado = null;
+
+   
 
 });
 
@@ -497,7 +508,7 @@ botaoPromoverCevador.addEventListener("click", function(){
 
      atualizarRoda();
 
-     janelaOpcoes.classList.add("oculta");
+     janelaOpcoesRoda.classList.add("oculta");
 
      indiceSelecionado = null;
 });
@@ -548,7 +559,7 @@ botaoRemover.addEventListener("click",function(){
       atualizarListaParticipantes();
       atualizarRoda();
 
-      janelaOpcoes.classList.add("oculta");
+      janelaOpcoesRoda.classList.add("oculta");
 
 });
 

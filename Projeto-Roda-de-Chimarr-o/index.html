@@ -14,7 +14,7 @@
 
           <h1>Roda de Chimarrão</h1>
 
-          <p>Organize a roda e não deixe o mate esfriar!</p>
+          <p>Organize a roda e não deixe o mate esfriar tchê!</p>
     <nav> 
         <button id="botao-iniciar" type="button">
             Iniciar uma Roda
@@ -34,7 +34,7 @@
            
 
 
-        <section id="tela-roda" class="oculta">
+     <section id="tela-roda" class="oculta">
           <div id="area-temporizador">
             <div id="configuracao-temporizador">
                <input type="number" id="horas" min="0" value="0">
@@ -46,11 +46,11 @@
 
             <div id="area-botoes-temporizador">
                 <button id="botao-iniciar-temporizador" type="button">
-                    ▶️
+                    <img src="botão_play_verde.png" class="icone-botao-play"> 
                 </button>
 
                 <button id="botao-cancelar-temporizador" type="button">
-                    ✖️
+                    ❌
                 </button>
 
             </div>
@@ -59,6 +59,7 @@
             <h1>Nova roda</h1>
 
             <p>Registre os participantes da mateada!</p>
+
               <div id="janela-primeiro-participante" class="oculta">
                  
                 <h2>Iniciar nova roda</h2>
@@ -68,6 +69,7 @@
 
                     <button id="botao-iniciar-roda" type="button">Começar</button>
               </div>
+
             <div id="area-roda">
                 <svg id="seta-direcao" viewBox="0 0 350 350">
                     <defs>
@@ -102,11 +104,10 @@
 
             </div>
 
-
-            <div id="janela-opcoes-participante" class="oculta">
-
-                <h2 id="titulo-opcoes-participante">Participante</h2>
-
+            <div id="janela-opcoes-participante-pop-up" class="oculta">
+                 
+                <h2 id="titulo-opcoes-participante">Pop up participante</h2>
+                  <p>O que vamos fazer?</p>
                 <button id="botao-renomear" type="button">
                     ✏️ Renomear
                 </button>
@@ -122,17 +123,15 @@
                 <button id="botao-fechar-opcoes" type="button">
                     Fechar
                 </button>
-
             </div>
-             
-             
-           
+
+
             <button id="botao-passar-vez" type="button">
                 Passar a vez
             </button>
 
              <button id="botao-encerrar-roda" type="button">
-                Cabou-se
+                Cabou-se por hoje
              </button>
 
              <div>
@@ -149,7 +148,7 @@
                 Voltar
             </button>
             
-        </section>
+    </section>
     
     <section id="tela-consultar" class="oculta">
 
