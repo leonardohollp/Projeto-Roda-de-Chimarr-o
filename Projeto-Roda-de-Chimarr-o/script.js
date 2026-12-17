@@ -7,26 +7,29 @@ const botaoIniciar = document.getElementById("botao-iniciar");
 const botaoConsultar = document.getElementById("botao-consultar");
 const botaoContador = document.getElementById("botao-contador");
 
+// inicio da roda
 const botaoVoltarRoda = document.getElementById("botao-voltar-roda");
 const botaoVoltarConsultar = document.getElementById("botao-voltar-consultar");
 const botaoVoltarContador = document.getElementById("botao-voltar-contador");
 
 const botaoPassarVez = document.getElementById("botao-passar-vez");
 
-const botaoAdicionarRoda = document.getElementById("botao-adicionar-roda");
-const janelaAdicionarRoda = document.getElementById("janela-adicionar-roda");
+const botaoAdicionarRoda = document.getElementById("botao-adicionar-roda"); 
+const janelaAdicionarRoda = document.getElementById("janela-adicionar-roda"); 
 
-const janelaOpcoesRoda = document.getElementById("janela-opcoes-participante-pop-up");
+const janelaOpcoesRoda = document.getElementById("janela-opcoes-participante-pop-up"); 
 
-const campoNomeRoda = document.getElementById("nome-participante-roda");
-const botaoConfirmarRoda = document.getElementById("botao-confirmar-roda");
+const campoNomeRoda = document.getElementById("nome-participante-roda"); 
+const botaoConfirmarRoda = document.getElementById("botao-confirmar-roda"); 
 const botaoCancelarRoda = document.getElementById("botao-cancelar-roda");
 
 const janelaPrimeiroParticipante = document.getElementById("janela-primeiro-participante");
 const campoPrimeiroParticipante = document.getElementById("nome-primeiro-participante");
-const botaoIniciarRoda = document.getElementById("botao-iniciar-roda");
+const botaoIniciarRoda = document.getElementById("botao-iniciar-roda");  
 
 const botaoEncerrarRoda = document.getElementById("botao-encerrar-roda");
+
+// fim primeira parte roda
 
 let participantes = [];
 
@@ -38,7 +41,9 @@ let indiceSelecionado = null;
 
 let historicoRodas = JSON.parse(localStorage.getItem("historicoRodas")) || [];
 
-const campoNome = document.getElementById("nome-participante");
+// inicio segunda parte roda
+
+const campoNome = document.getElementById("nome-participante"); 
 const botaoAdicionar = document.getElementById("botao-adicionar");
 const listaParticipantes = document.getElementById("lista-participantes");
 
@@ -53,8 +58,7 @@ const campoSegundos = document.getElementById("segundos");
 
 const botaoIniciarTemporizador = document.getElementById("botao-iniciar-temporizador");
 
-const janelaOpcoes = document.getElementById("janela-opcoes-participante");
-const tituloOpcoes = document.getElementById("titulo-opcoes-participante");
+const tituloOpcoes = document.getElementById("titulo-opcoes-participante"); 
 const botaoPromoverCevador = document.getElementById("botao-promover-cevador");
 const botaoFecharOpcoes = document.getElementById("botao-fechar-opcoes");
 
@@ -62,8 +66,11 @@ const botaoRenomear = document.getElementById("botao-renomear");
 const botaoRemover = document.getElementById("botao-remover");
 
 const listaHistorico = document.getElementById("lista-historico");
+// fim segunda parte roda
 
 
+
+// truco par
 const telaTrucoPar = document.getElementById("tela-truco-par");
 const botaoTrucoPar = document.getElementById("botao-truco-par");
 const voltarTiposTruco = document.getElementById("voltar-tipos-truco");
@@ -84,6 +91,61 @@ const statusPartida = document.getElementById("status-partida");
 const configuracaoPartida = document.getElementById("configuracao-partida");
 const resultadoTrucoPar = document.getElementById("resultado-truco-par");
 const botaoNovaPartidaTrucoPar = document.getElementById("nova-partida-truco-par");
+//fim truco par
+
+
+
+// Inicio do truco impar
+const botaoVoltarRodaTrucoImpar = document.getElementById("botao-voltar-roda-truco-impar"); 
+const botaoPassarVezJogador = document.getElementById("botao-passar-vez-jogador"); 
+
+const botaoAdicionarRodaJogador = document.getElementById("botao-adicionar-roda-jogador"); 
+const janelaAdicionarRodaJogador = document.getElementById("janela-adicionar-roda-jogador"); 
+
+
+const telaTrucoImpar = document.getElementById("tela-truco-impar");
+const botaoTrucoImpar = document.getElementById("botao-truco-impar");
+ 
+const janelaOpcoesRodaJogador = document.getElementById("janela-opcoes-jogador-pop-up"); 
+
+const campoNomeJogador = document.getElementById("nome-jogador");
+const botaoConfirmarRodaJogador = document.getElementById("botao-confirmar-roda-jogador");  
+const botaoCancelarRodaTrucoImpar = document.getElementById("botao-cancelar-roda-truco-impar"); 
+
+const janelaPrimeiroParticipanteTrucoImpar = document.getElementById("janela-primeiro-participante-truco-impar");
+
+const campoPrimeiroParticipanteTrucoImpar = document.getElementById("nome-primeiro-participante-truco-impar");
+const botaoIniciarRodaTrucoImpar = document.getElementById("botao-iniciar-roda-truco-impar"); 
+
+const botaoEncerrarRodaTrucoImpar  = document.getElementById("botao-encerrar-roda-truco-impar"); 
+// fim primeira parte truco impar
+
+let participantesTrucoImpar = [];
+
+let indiceAtualTrucoImpar = 0;
+
+let indiceMaoTrucoImpar = null;
+
+let indiceSelecionadoTrucoImpar = null;
+
+
+// inicio segunda parte truco impar
+const campoNomeRodaJogador = document.getElementById("nome-jogador-roda"); 
+const botaoAdicionarJogador = document.getElementById("botao-adicionar-jogador"); 
+const listaJogadores = document.getElementById("lista-jogadores");
+
+const areaRodaJogadores = document.getElementById("area-roda-jogadores"); 
+const participantesRodaJogadores = document.getElementById("jogadores-roda"); 
+
+const tituloOpcoesJogador = document.getElementById("titulo-opcoes-jogador"); 
+
+const botaoPromoverMao = document.getElementById("botao-promover-mao"); 
+const botaoFecharOpcoesJogador = document.getElementById("botao-fechar-opcoes-jogador"); 
+
+const botaoRenomearJogador = document.getElementById("botao-renomear-jogador"); 
+const botaoRemoverJogador = document.getElementById("botao-remover-jogador"); 
+
+// fim segunda parte truco impar
 
 let partidaEncerrada = false;
 let pontosMaragatos = 0;
@@ -153,6 +215,62 @@ function atualizarRoda() {
     });
 }
 
+function atualizarRodaJogadores()
+{
+    participantesRodaJogadores.innerHTML = "";
+
+    const centroX = areaRodaJogadores.clientWidth / 2;
+    const centroY = areaRodaJogadores.clientHeight / 2;
+
+    const raio = areaRodaJogadores.clientWidth * 0.36;
+
+    participantesTrucoImpar.forEach(function(nome,indice)
+    {
+        const angulo = (2 * Math.PI * indice / participantesTrucoImpar.length) - Math.PI / 2;
+
+        const x = centroX + raio * Math.cos(angulo);
+        const y = centroY + raio * Math.sin(angulo);
+
+        const jogador = document.createElement("div");
+
+        jogador.className = "jogador-roda";
+        jogador.textContent = nome;
+
+        if (indice === indiceMaoTrucoImpar)
+        {
+          jogador.classList.add("mao");
+        }
+
+        if (indice === indiceMaoTrucoImpar)
+        {
+           const identificaoMao = document.createElement("img");
+           identificaoMao.src = "cavalo_icone.png";
+           identificaoMao.alt = "Mao";
+           identificaoMao.className = "icone-mao";
+           jogador.appendChild(identificaoMao);
+        }
+        
+        if (indice === indiceAtualTrucoImpar)
+        {
+          jogador.classList.add("jogador-atual");
+        }
+        
+        jogador.addEventListener("click", function()
+        {
+            indiceSelecionadoTrucoImpar = indice;
+
+            tituloOpcoesJogador.textContent = nome;
+
+            janelaOpcoesRodaJogador.classList.remove("oculta");
+        });
+
+        jogador.style.left = x + "px";
+        jogador.style.top = y + "px";
+
+        participantesRodaJogadores.appendChild(jogador);
+    });
+
+}
 
 function mostrarTela(telaEscolhida)
 {
@@ -161,12 +279,13 @@ function mostrarTela(telaEscolhida)
     telaConsultar.classList.add("oculta");
     telaContador.classList.add("oculta");
     telaTrucoPar.classList.add("oculta");
+    telaTrucoImpar.classList.add("oculta");
 
     telaEscolhida.classList.remove("oculta");
 }
 
 
-function adicionarParticipante () {
+function adicionarParticipante() {
     
     const nome = campoNome.value.trim();
 
@@ -185,6 +304,25 @@ function adicionarParticipante () {
     campoNome.value = "";
 }
 
+function adicionarJogador() {
+    
+    const nome = campoNomeRodaJogador.value.trim();
+
+    if (nome === "")
+    {
+        alert("Digite o nome de um participante");
+        return;
+    }
+
+    participantesTrucoImpar.push(nome);
+
+    atualizarListaJogadoresTrucoImpar();
+
+    atualizarRodaJogadores();
+
+    campoNomeRodaJogador.value = "";
+}
+
 function atualizarListaParticipantes() 
 {
 
@@ -197,6 +335,21 @@ function atualizarListaParticipantes()
 
 
         listaParticipantes.appendChild(novoParticipante);
+    });
+}
+
+function atualizarListaJogadoresTrucoImpar()
+{
+
+    listaJogadores.innerHTML = "";
+
+    participantesTrucoImpar.forEach(function(nome, indice){
+      const novoJogador = document.createElement("li");
+
+      novoJogador.textContent = nome;
+
+      listaJogadores.appendChild(novoJogador);
+
     });
 }
 
@@ -384,7 +537,6 @@ botaoIniciar.addEventListener("click", function(){
 
 botaoConsultar.addEventListener("click", function(){
   atualizarHistorico();
-  
   mostrarTela(telaConsultar);
 });
 
@@ -393,6 +545,10 @@ botaoContador.addEventListener("click", function(){
 });
 
 botaoVoltarRoda.addEventListener("click", function(){
+  mostrarTela(telaInicial);
+});  
+
+botaoVoltarRodaTrucoImpar .addEventListener("click", function(){
   mostrarTela(telaInicial);
 });
 
@@ -405,8 +561,13 @@ botaoVoltarContador.addEventListener("click", function(){
 });
 
 botaoTrucoPar.addEventListener("click", function(){
-       telaContador.classList.add("oculta");
-       telaTrucoPar.classList.remove("oculta");
+mostrarTela(telaTrucoPar);
+});
+
+botaoTrucoImpar.addEventListener ("click", function(){
+   mostrarTela(telaTrucoImpar);
+  janelaPrimeiroParticipanteTrucoImpar.classList.remove("oculta");
+  campoPrimeiroParticipanteTrucoImpar.focus();
 });
 
 voltarTiposTruco.addEventListener("click", function(){
@@ -415,6 +576,8 @@ voltarTiposTruco.addEventListener("click", function(){
 });
 
 botaoAdicionar.addEventListener("click", adicionarParticipante);
+
+botaoAdicionarJogador.addEventListener("click", adicionarJogador);
 
 botaoPassarVez.addEventListener("click", function(){
   
@@ -432,7 +595,19 @@ botaoPassarVez.addEventListener("click", function(){
   atualizarRoda();
 });
 
+botaoPassarVezJogador.addEventListener("click", function(){
 
+     if(participantesTrucoImpar.length === 0)
+     {
+      return;
+     }
+
+     indiceAtualTrucoImpar = (indiceAtualTrucoImpar + 1) % participantesTrucoImpar.length;
+
+     const nomeProximo = participantesTrucoImpar[indiceAtualTrucoImpar];
+
+     atualizarRodaJogadores();
+});
 
 botaoIniciarTemporizador.addEventListener("click", iniciarTemporizador);
 
@@ -441,6 +616,11 @@ botaoCancelarTemporizador.addEventListener("click", cancelarTemporizador);
 botaoAdicionarRoda.addEventListener("click", function(){
  janelaAdicionarRoda.classList.remove("oculta");
  campoNomeRoda.focus();
+});
+
+botaoAdicionarRodaJogador.addEventListener("click", function(){
+ janelaAdicionarRodaJogador.classList.remove("oculta");
+ campoNomeRodaJogador.focus();
 });
 
 botaoConfirmarRoda.addEventListener("click", function(){
@@ -462,15 +642,43 @@ botaoConfirmarRoda.addEventListener("click", function(){
   janelaAdicionarRoda.classList.add("oculta");
 });
 
+botaoConfirmarRodaJogador.addEventListener("click", function(){
+   const nome = campoNomeRodaJogador.value.trim();
+
+   if (nome === "")
+   {
+    alert("Digite o nome de um jogador");
+    return;
+   }
+   participantesTrucoImpar.push(nome);
+
+   atualizarListaJogadoresTrucoImpar();
+   atualizarRodaJogadores();
+
+   campoNomeRodaJogador.value = "";
+   janelaAdicionarRodaJogador.classList.add("oculta");
+});
+
 botaoCancelarRoda.addEventListener("click", function(){
    campoNomeRoda.value = "";
    janelaAdicionarRoda.classList.add("oculta");
 
-});
+}); 
+
+botaoCancelarRodaTrucoImpar.addEventListener("click", function(){
+   campoNomeRodaJogador.value = "";
+   janelaAdicionarRodaJogador.classList.add("oculta");
+
+}); 
 
 botaoFecharOpcoes.addEventListener("click", function(){
         janelaOpcoesRoda.classList.add("oculta");
         indiceSelecionado = null;
+});
+
+botaoFecharOpcoesJogador.addEventListener("click", function(){
+        janelaOpcoesRodaJogador.classList.add("oculta");
+        indiceSelecionadoTrucoImpar = null;
 });
 
 botaoRenomear.addEventListener("click", function(){
@@ -499,7 +707,33 @@ botaoRenomear.addEventListener("click", function(){
 
    indiceSelecionado = null;
 
-   
+});
+
+botaoRenomearJogador.addEventListener("click", function(){
+
+   const nomeAtual = participantesTrucoImpar[indiceSelecionadoTrucoImpar];
+
+   const novoNome = prompt("Digite o novo nome:", nomeAtual);
+
+   if (novoNome === null)
+   {
+    return;
+   }
+
+   if (novoNome.trim() === "")
+   {
+    alert("O nome não pode ficar vazio!");
+    return;
+   }
+
+   participantesTrucoImpar[indiceSelecionadoTrucoImpar] = novoNome.trim();
+
+   atualizarListaJogadoresTrucoImpar();
+   atualizarRodaJogadores();
+
+   janelaOpcoesRodaJogador.classList.add("oculta");
+
+   indiceSelecionadoTrucoImpar = null;
 
 });
 
@@ -511,6 +745,16 @@ botaoPromoverCevador.addEventListener("click", function(){
      janelaOpcoesRoda.classList.add("oculta");
 
      indiceSelecionado = null;
+});
+
+botaoPromoverMao.addEventListener("click", function(){
+     indiceMaoTrucoImpar = indiceSelecionadoTrucoImpar;
+
+     atualizarRodaJogadores();
+
+     janelaOpcoesRodaJogador.classList.add("oculta");
+
+     indiceSelecionadoTrucoImpar = null;
 });
 
 botaoRemover.addEventListener("click",function(){
@@ -563,8 +807,59 @@ botaoRemover.addEventListener("click",function(){
 
 });
 
+botaoRemoverJogador.addEventListener("click",function(){
+      const nome = participantesTrucoImpar[indiceSelecionadoTrucoImpar];
+
+      const desejaRemover = confirm(nome + "vai largar?");
+
+      if (desejaRemover === false)
+      {
+        return;
+      }
+
+      const indiceRemovido = indiceSelecionadoTrucoImpar;
+
+      participantesTrucoImpar.splice(indiceRemovido, 1);
+
+      if (participantesTrucoImpar.length === 0)
+      {
+        indiceAtualTrucoImpar = 0;
+        indiceMaoTrucoImpar = null;
+      }
+      else
+      {
+        if (indiceRemovido < indiceAtualTrucoImpar)
+        {
+          indiceAtualTrucoImpar--;
+
+        }
+        else if (indiceRemovido === indiceAtualTrucoImpar)
+        {
+          indiceAtualTrucoImpar = indiceAtualTrucoImpar % participantesTrucoImpar.length;
+        }
+
+        if (indiceRemovido == indiceMaoTrucoImpar)
+        {
+          indiceMaoTrucoImpar = null;
+        }
+        else if (indiceRemovido < indiceMaoTrucoImpar)
+        {
+          indiceMaoTrucoImpar--;
+        }
+      }
+
+      indiceSelecionadoTrucoImpar = null;
+
+      atualizarListaJogadoresTrucoImpar();
+      atualizarRodaJogadores();
+
+      janelaOpcoesRodaJogador.classList.add("oculta");
+
+});
+
 window.addEventListener("rezise", function(){
      atualizarRoda();
+     atualizarRodaJogadores();
 });
 
 botaoIniciarRoda.addEventListener("click",function(){
@@ -589,6 +884,28 @@ botaoIniciarRoda.addEventListener("click",function(){
   janelaPrimeiroParticipante.classList.add("oculta");
 });
 
+botaoIniciarRodaTrucoImpar.addEventListener("click",function(){
+      const nome = campoPrimeiroParticipanteTrucoImpar.value.trim();
+
+      if (nome === "")
+      {
+        alert("Digite o nome do primeiro Jogador");
+        return;
+      }
+
+      participantesTrucoImpar = [nome];
+
+      indiceAtualTrucoImpar = 0;
+      indiceMaoTrucoImpar = null;
+      
+      atualizarListaJogadoresTrucoImpar()
+      atualizarRodaJogadores();
+       
+      campoPrimeiroParticipanteTrucoImpar.value = "";
+
+      janelaPrimeiroParticipanteTrucoImpar.classList.add("oculta");
+});
+
 botaoEncerrarRoda.addEventListener("click", function(){
 
    const desejaEncerrar = confirm("Deseja realmente encerrar esta roda?");
@@ -608,6 +925,29 @@ botaoEncerrarRoda.addEventListener("click", function(){
 
    atualizarListaParticipantes();
    atualizarRoda();
+
+   mostrarTela(telaInicial);
+});
+
+botaoEncerrarRodaTrucoImpar.addEventListener("click", function(){
+
+   const desejaEncerrar = confirm("Deseja realmente encerrar esta roda?");
+
+   if(desejaEncerrar === false)
+   {
+    return;
+   }
+
+   salvarRodaTrucoImpar();
+
+   participantesTrucoImpar = [];
+
+   indiceAtualTrucoImpar = 0;
+   indiceMaoTrucoImpar = null;
+   indiceSelecionadoTrucoImpar = null;
+
+   atualizarListaJogadoresTrucoImpar();
+   atualizarRodaJogadores();
 
    mostrarTela(telaInicial);
 });
@@ -638,6 +978,7 @@ botaoNovaPartidaTrucoPar.addEventListener("click", function() {
 
 function salvarRoda() {
    const novaRoda = {
+     tipo: "chimarrao",
      data: new Date().toLocaleString("pt-BR"),
      participantes: [...participantes],
      indiceAtual: indiceAtual,
@@ -649,66 +990,84 @@ function salvarRoda() {
    localStorage.setItem("historicoRodas", JSON.stringify(historicoRodas));
 }
 
+function salvarRodaTrucoImpar() {
+   const novaRoda = {
+     tipo: "truco-impar",
+     data: new Date().toLocaleString("pt-BR"),
+     participantesTrucoImpar: [...participantesTrucoImpar],
+     indiceAtualTrucoImpar: indiceAtualTrucoImpar,
+     indiceMaoTrucoImpar: indiceMaoTrucoImpar
+   };
+
+   historicoRodas.push(novaRoda);
+
+   localStorage.setItem("historicoRodas", JSON.stringify(historicoRodas));
+}
+
 function atualizarHistorico() {
-  listaHistorico.innerHTML = "";
+    listaHistorico.innerHTML = "";
 
-  if(historicoRodas.length === 0)
-  {
-    listaHistorico.textContent = "Nenhuma roda foi registrada ainda";
-    return;
-  }
+    if (historicoRodas.length === 0) {
+        listaHistorico.textContent = "Nenhuma roda foi registrada ainda";
+        return;
+    }
 
-  historicoRodas.forEach(function(roda, indice){
-     const registro = document.createElement("div");
-     registro.id = "registro-rodas-anteriores";
+    historicoRodas.forEach(function(roda, indice) {
+        const registro = document.createElement("div");
+        registro.id = "registro-rodas-anteriores";
 
-     const titulo = document.createElement("h3");
-     titulo.textContent = "Roda" + (indice + 1);
-     titulo.id = "titulo-rodas-anteriores";
+        const ehTrucoImpar = roda.tipo === "truco-impar" || Array.isArray(roda.participantesTrucoImpar);
 
-     const data = document.createElement("p");
-     data.textContent = "Data: " + roda.data;
-     data.id = "data-rodas-anteriores";
+        const participantesSalvos = roda.participantes || roda.participantesTrucoImpar || [];
 
-     const nomes = document.createElement("p");
-     nomes.textContent = "Participantes: " + roda.participantes.join(", ");
-     nomes.id = "nomes-rodas-anteriores";
+        const titulo = document.createElement("h3");
+        titulo.textContent = ehTrucoImpar
+            ? "Roda de Truco Ímpar " + (indice + 1)
+            : "Roda de Chimarrão " + (indice + 1);
+        titulo.id = "titulo-rodas-anteriores";
 
-     registro.appendChild(titulo);
-     registro.appendChild(data);
-     registro.appendChild(nomes);
+        const data = document.createElement("p");
+        data.textContent = "Data: " + roda.data;
+        data.id = "data-rodas-anteriores";
 
-     const botaoRecarregar = document.createElement("button");
-     botaoRecarregar.textContent = "Recarregar roda"
-     botaoRecarregar.id = "botao-recarregar-roda";
-     const botaoExcluir = document.createElement("button");
-     botaoExcluir.textContent = "Excluir roda";
-     botaoExcluir.id = "botao-excluir-roda";
+        const nomes = document.createElement("p");
+        nomes.textContent = "Participantes: " + participantesSalvos.join(", ");
+        nomes.id = "nomes-rodas-anteriores";
 
-     botaoExcluir.addEventListener("click", function(){
-         const desejaExcluir = confirm("Bah tchê, não vai mais matear com os cupinxa?");
+        const botaoRecarregar = document.createElement("button");
+        botaoRecarregar.textContent = "Recarregar roda";
+        botaoRecarregar.id = "botao-recarregar-roda";
 
-         if (desejaExcluir === false)
-         {
-            return;
-         }
+        const botaoExcluir = document.createElement("button");
+        botaoExcluir.textContent = "Excluir roda";
+        botaoExcluir.id = "botao-excluir-roda";
 
-         historicoRodas.splice (indice,1);
+        botaoExcluir.addEventListener("click", function() {
+            const desejaExcluir = confirm("Bah tchê, não vai mais matear com os cupinxa?");
 
-         localStorage.setItem("historicoRodas", JSON.stringify(historicoRodas));
+            if (desejaExcluir === false) {
+                return;
+            }
 
-         atualizarHistorico();
-     });
+            historicoRodas.splice(indice, 1);
 
-     botaoRecarregar.addEventListener("click", function(){
-          recarregarRoda(indice);
-     });
-     
-     registro.appendChild(botaoRecarregar);
-     registro.appendChild(botaoExcluir);
+            localStorage.setItem("historicoRodas", JSON.stringify(historicoRodas));
 
-     listaHistorico.appendChild(registro);
-  });
+            atualizarHistorico();
+        });
+
+        botaoRecarregar.addEventListener("click", function() {
+            recarregarRoda(indice);
+        });
+
+        registro.appendChild(titulo);
+        registro.appendChild(data);
+        registro.appendChild(nomes);
+        registro.appendChild(botaoRecarregar);
+        registro.appendChild(botaoExcluir);
+
+        listaHistorico.appendChild(registro);
+    });
 }
 
 function recarregarRoda(indice) {
@@ -721,7 +1080,31 @@ function recarregarRoda(indice) {
         return;
     }
 
-    participantes = [...rodaEScolhida.participantes];
+    const ehTrucoImpar = rodaEScolhida.tipo === "truco-impar" || Array.isArray(rodaEScolhida.participantesTrucoImpar);
+    
+    if(ehTrucoImpar)
+    {
+      participantesTrucoImpar = [...(rodaEScolhida.participantes || rodaEScolhida.participantesTrucoImpar || [])];
+
+      indiceAtualTrucoImpar = rodaEScolhida.indiceAtual ?? rodaEScolhida.indiceAtualTrucoImpar ?? 0;
+
+      indiceMaoTrucoImpar = rodaEScolhida.indiceCevador ?? rodaEScolhida.indiceMaoTrucoImpar ?? null;
+
+      indiceSelecionadoTrucoImpar = null;
+
+      atualizarListaJogadoresTrucoImpar();
+
+      janelaPrimeiroParticipanteTrucoImpar.classList.add("oculta");
+
+      mostrarTela(telaTrucoImpar);
+
+      requestAnimationFrame(function(){
+          atualizarRodaJogadores();
+      });
+
+      return;
+    }
+    participantes = [...(rodaEScolhida.participantes || [])];
 
     indiceAtual = rodaEScolhida.indiceAtual ?? 0;
     indiceCevador = rodaEScolhida.indiceCevador ?? null;

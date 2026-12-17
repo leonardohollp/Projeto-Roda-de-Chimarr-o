@@ -174,7 +174,7 @@
             Truco Par
         </button>
 
-        <button id="botao-truco-ímpar" type="button">
+        <button id="botao-truco-impar" type="button">
             Truco Ímpar
         </button>
 
@@ -184,7 +184,7 @@
 
     </section> 
 
-                  <section id="tela-truco-par" class="oculta">
+            <section id="tela-truco-par" class="oculta">
                    <div id="cabecalho-truco-par">
                       <h2 id="titulo-truco-par">Truco Par</h2>
 
@@ -225,7 +225,102 @@
 
                           <button id="voltar-tipos-truco" type="button">Voltar</button>
 
-                  </section>
+            </section>
+
+        <section id="tela-truco-impar" class="oculta">
+            <h1>Nova roda de truco impar</h1>
+
+            <p>Registre os participantes do carteado!</p>
+
+              <div id="janela-primeiro-participante-truco-impar" class="oculta">
+                 
+                <h2>Iniciar nova roda de carteado</h2>
+                  <p>Quem vai começar?</p>
+
+                    <input type="text" id="nome-primeiro-participante-truco-impar" placeholder="Digite o nome">
+
+                    <button id="botao-iniciar-roda-truco-impar" type="button">Iniciar</button>
+              </div>
+
+            <div id="area-roda-jogadores">
+                <svg id="seta-direcao-jogadores" viewBox="0 0 350 350">
+                    <defs>
+                        <marker id="ponta-seta" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+                           <path d="M 0 0 L 10 5 L 0 10 Z" />
+                        </marker>
+                    </defs>
+
+                  <path d="M 175 20 A 155 155 0 1 1 20 175" marker-end="url(#ponta-seta)"/>
+                </svg>
+
+                <div id="botao-adicionar-roda-jogador" type="button">+</div>
+
+                <div id="jogadores-roda"></div>
+            </div>
+
+            
+
+            <div id="janela-adicionar-roda-jogador" class="oculta">
+
+              <h2>Novo participante</h2>
+
+                  <input type="text" id="nome-jogador-roda" placeholder="Digite o nome">
+
+                <button id="botao-confirmar-roda-jogador" type="button">
+                    Adicionar
+                </button>
+
+                <button id="botao-cancelar-roda-truco-impar" type="button">
+                  Cancelar
+                </button>
+
+            </div>
+
+            <div id="janela-opcoes-jogador-pop-up" class="oculta">
+                 
+                <h2 id="titulo-opcoes-jogador">Pop up participante</h2>
+                  <p>O que vamos fazer?</p>
+                <button id="botao-renomear-jogador" type="button">
+                    ✏️ Renomear
+                </button>
+
+                <button id="botao-promover-mao" type="button">
+                    🐴 Promover a cevador
+                </button>
+
+                <button id="botao-remover-jogador" type="button">
+                    🗑️ Remover participante
+                </button>
+
+                <button id="botao-fechar-opcoes-jogador" type="button">
+                    Fechar
+                </button>
+            </div>
+
+
+            <button id="botao-passar-vez-jogador" type="button">
+                Passar a vez
+            </button>
+
+             <button id="botao-encerrar-roda-truco-impar" type="button">
+                Cabou-se por hoje
+             </button>
+
+             <div>
+                 <div id="botao-adicionar-jogador"> 
+                    <div id="nome-jogador"></div>
+                 </div>
+
+                <h2>Participantes</h2> 
+    
+                <ul id="lista-jogadores"></ul>
+             </div>
+
+            <button id="botao-voltar-roda-truco-impar" type="button">
+                Voltar
+            </button>
+            
+    </section>
     
   </main>
   
