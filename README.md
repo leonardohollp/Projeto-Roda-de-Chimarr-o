@@ -11,7 +11,8 @@ Por enquanto ele funciona pela web, e mais para frente, será feito em Flutter p
 - [x] **Controle de vez:** Ao terminar o chimarrão, é possível passar a vez, e uma alerta na tela mostra quem receberá a cuia.
 - [x] **Temporizador da mateada:** Para aqueles que são demorados ao tomar o chimarrão, você pode definir um contador, que ao terminar mostra uma mensagem. Te lembrando de cobrar a pessoa que está com a cuia.
 - [x] **Histórico com `localStorage`:** Por enquanto, não tem banco de dados, então é salvo localmente, o que permite consular, recarregar e salvar rodas já feitas anteriormente. É uma feature interessante se tu tem um grupo que toma chimarrão frequentemente.
-- [ ] **Contador de Truco:** Ainda não foi implementado, mas o contador serve para gerir os pontos do truco. Tanto o truco com número par de pessoas, e o truco com número ímpar. 
+- [x] **Contador de Truco Par:** Foi implementado, o contador serve para gerir os pontos do truco. Está sofrendo melhorias (assim como todo o resto)
+- [x] **Contador de Truco Ímpar:** Foi implementado, o contador serve para gerir os pontos do truco. Ainda não está finalizado
 ## Tecnologias
 
 - **Estrutura:** HTML5 (`index.html`)
