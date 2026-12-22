@@ -450,7 +450,7 @@ button:active{
     fill: black;
 }
 
-#participante-roda
+.participante-roda
 {
     width: 75px;
     min-height: 35px;
@@ -465,7 +465,7 @@ button:active{
     font-size: 13px;
 }
 
-#jogador-roda
+.jogador-roda
 {
     width: 75px;
     min-height: 35px;
@@ -551,7 +551,15 @@ button:active{
     margin-right: 4px;
     vertical-align: middle;
 }
-
+.icone-botao-voltar
+{
+    display: flex;
+    width: 80px;
+    height: 80px;
+    object-fit:cover;
+    vertical-align: middle;
+    font-size: large;
+}
 .icone-mao
 {
     display: inline-block;
@@ -601,6 +609,29 @@ button:active{
 
     transition: 0.2s;
 
+}
+
+#botao-voltar-consultar-icone
+{
+    width: 18%;
+    padding: 0px;
+    margin: 0px;
+    background-color: var(--cor-fundo);
+    color: var(--cor-branco);
+    display: block;
+    margin-left: 0px;
+    margin-right: 12px;
+    margin-top: 25px;
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
 }
 
 #botao-excluir-roda{

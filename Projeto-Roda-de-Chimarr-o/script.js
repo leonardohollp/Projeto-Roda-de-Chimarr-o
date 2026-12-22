@@ -9,7 +9,9 @@ const botaoContador = document.getElementById("botao-contador");
 
 // inicio da roda
 const botaoVoltarRoda = document.getElementById("botao-voltar-roda");
+const botaoVoltarRodaInicial = document.getElementById("botao-voltar-roda-inicial");
 const botaoVoltarConsultar = document.getElementById("botao-voltar-consultar");
+const botaoVoltarConsultarIcone = document.getElementById("botao-voltar-consultar-icone");
 const botaoVoltarContador = document.getElementById("botao-voltar-contador");
 
 const botaoPassarVez = document.getElementById("botao-passar-vez");
@@ -97,6 +99,7 @@ const botaoNovaPartidaTrucoPar = document.getElementById("nova-partida-truco-par
 
 // Inicio do truco impar
 const botaoVoltarRodaTrucoImpar = document.getElementById("botao-voltar-roda-truco-impar"); 
+const botaoVoltarRodaInicialTrucoImpar = document.getElementById("botao-voltar-roda-inicial-truco-impar")
 const botaoPassarVezJogador = document.getElementById("botao-passar-vez-jogador"); 
 
 const botaoAdicionarRodaJogador = document.getElementById("botao-adicionar-roda-jogador"); 
@@ -442,6 +445,48 @@ function atualizarPlacarTrucoPar() {
     exibicaoPontosChimangos.textContent = pontosChimangos;
 }
 
+function salvarEstadoTrucoPar()
+{
+  const estado = {
+    pontosMaragatos: pontosMaragatos,
+    pontosChimangos: pontosChimangos,
+    limite: limitePontos.value,
+    partidaEncerrada: partidaEncerrada
+  };
+
+  localStorage.setItem("estadoTrucoPar", JSON.stringify(estado));
+}
+
+function carregarEstadoTrucoPar()
+{
+  const estadoSalvo = localStorage.getItem("estadoTrucoPar");
+
+  if (estadoSalvo === null)
+  {
+    return;
+  }
+
+  const estado = JSON.parse(estadoSalvo);
+
+  pontosMaragatos = estado.pontosMaragatos ?? 0;
+  pontosChimangos = estado.pontosChimangos ?? 0;
+  limitePontos.value = estado.limite ?? "15";
+  partidaEncerrada = estado.partidaEncerrada ?? false;
+
+  atualizarPlacarTrucoPar();
+
+  if (partidaEncerrada)
+  {
+    verificarFimPartida();
+  }
+  else
+  {
+    limitePontos.disabled = pontosMaragatos > 0 || pontosChimangos > 0;
+
+    statusPartida.textContent = "Bah tchê, acabemo só nos " + limitePontos.value + "pontos";
+  }
+}
+
 function verificarFimPartida() {
     const limite = Number(limitePontos.value);
 
@@ -471,6 +516,8 @@ function verificarFimPartida() {
     adicionarChimangos.disabled = true;
     removerChimangos.disabled = true;
     limitePontos.disabled = true;
+
+    salvarEstadoTrucoPar();
 }
 
 function adicionarPonto(equipe) {
@@ -488,6 +535,7 @@ function adicionarPonto(equipe) {
 
     atualizarPlacarTrucoPar();
     verificarFimPartida();
+    salvarEstadoTrucoPar();
 }
 
 function removerPonto(equipe) {
@@ -502,7 +550,13 @@ function removerPonto(equipe) {
     }
 
     atualizarPlacarTrucoPar();
+    salvarEstadoTrucoPar();
 }
+
+limitePontos.addEventListener("change", function(){
+   statusPartida.textContent = "Bah tchê, acabemo só nos " + limitePontos.value + "pontos";
+   salvarEstadoTrucoPar();
+});
 
 adicionarMaragatos.addEventListener("click", function() {
     adicionarPonto("maragatos");
@@ -548,11 +602,23 @@ botaoVoltarRoda.addEventListener("click", function(){
   mostrarTela(telaInicial);
 });  
 
-botaoVoltarRodaTrucoImpar .addEventListener("click", function(){
+botaoVoltarRodaInicial.addEventListener("click", function(){
   mostrarTela(telaInicial);
+});  
+
+botaoVoltarRodaTrucoImpar.addEventListener("click", function(){
+  mostrarTela(telaContador);
+});
+
+botaoVoltarRodaInicialTrucoImpar.addEventListener("click", function(){
+  mostrarTela(telaContador);
 });
 
 botaoVoltarConsultar.addEventListener("click", function(){
+  mostrarTela(telaInicial);
+});
+
+botaoVoltarConsultarIcone.addEventListener("click", function(){
   mostrarTela(telaInicial);
 });
 
@@ -974,7 +1040,10 @@ botaoNovaPartidaTrucoPar.addEventListener("click", function() {
     document.getElementById("equipe-chimangos").classList.remove("equipe-vencedora");
 
     atualizarPlacarTrucoPar();
+    salvarEstadoTrucoPar();
 });
+
+carregarEstadoTrucoPar();
 
 function salvarRoda() {
    const novaRoda = {
@@ -1114,7 +1183,9 @@ function recarregarRoda(indice) {
 
     mostrarTela(telaRoda);
 
-    requestAnimationFrame(function(){
+    requestAnimationFrame(function(){botao-promover-mao
           atualizarRoda();
     });
 }
+
+
